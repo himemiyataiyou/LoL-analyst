@@ -1,0 +1,18 @@
+# LoL AI Analyst - Dependencies
+# Python 3.10 - 3.12 recommended
+
+# Web Application Framework
+streamlit>=1.35.0
+
+# Data Processing & Analysis
+pandas>=2.2.0
+numpy>=1.26.0
+
+# Data Visualization
+plotly>=5.20.0
+
+# HTTP Requests (Riot API client preparation)
+requests>=2.31.0
+
+# Environment Configuration
+python-dotenv>=1.0.0

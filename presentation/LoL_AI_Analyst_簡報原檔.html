@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>LoL AI Analyst 專案成果簡報 - 賴惟信 (B1428026)</title>
+<style>
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+    background: #060913;
+    color: #f1f5f9;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    padding: 46px 60px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background-color: #060913;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.16), transparent 40%),
+      radial-gradient(circle at 88% 90%, rgba(245, 158, 11, 0.11), transparent 40%);
+    display: flex;
+    flex-direction: column;
+  }
+  .slide:last-child {
+    page-break-after: auto;
+  }
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+  }
+  .slide-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.01em;
+  }
+  .slide-title span {
+    color: #38bdf8;
+  }
+  .slide-tag {
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #7dd3fc;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+  }
+  .slide-footer {
+    position: absolute;
+    bottom: 18px;
+    left: 60px;
+    right: 60px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #94a3b8;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    padding-top: 8px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    flex: 1;
+  }
+  .grid-2-wide {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 22px;
+    flex: 1;
+    min-height: 0;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+  }
+  .card {
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    padding: 18px 22px;
+  }
+  .card-gold {
+    border-color: rgba(245, 158, 11, 0.38);
+    border-top: 3px solid #f59e0b;
+  }
+  .card-blue {
+    border-top: 3px solid #38bdf8;
+  }
+  .card-green {
+    border-color: rgba(52, 211, 153, 0.35);
+    border-top: 3px solid #34d399;
+  }
+  .card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 10px;
+  }
+  .card-gold h3 {
+    color: #fbbf24;
+  }
+  .card-green h3 {
+    color: #34d399;
+  }
+  .card p, .card li {
+    font-size: 15px;
+    line-height: 1.62;
+    color: #e2e8f0;
+  }
+  .card ul {
+    padding-left: 20px;
+  }
+  .card li {
+    margin-bottom: 6px;
+  }
+  .screenshot-card {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  .screenshot-card img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: #020617;
+  }
+  .screenshot-card.kpi-slide img {
+    max-height: 315px;
+  }
+  .screenshot-card.compact {
+    padding: 8px 10px;
+  }
+  .screenshot-card.compact img {
+    max-height: 190px;
+  }
+  .screenshot-caption {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-top: 3px solid #38bdf8;
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .kpi.gold {
+    border-top-color: #f59e0b;
+  }
+  .kpi .num {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .kpi .lbl {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-top: 4px;
+  }
+  .cover-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cover-badge {
+    display: inline-block;
+    width: fit-content;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #7dd3fc;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .cover-title {
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.18;
+    background: linear-gradient(90deg, #38bdf8 0%, #818cf8 48%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 14px;
+  }
+  .cover-sub {
+    font-size: 22px;
+    color: #cbd5e1;
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+  .cover-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 24px;
+  }
+  .link-box a {
+    color: #38bdf8;
+    text-decoration: underline;
+    font-weight: 700;
+    word-break: break-all;
+  }
+  .flow-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .flow-node {
+    flex: 1;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .flow-node strong {
+    display: block;
+    color: #38bdf8;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .flow-node span {
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .flow-arrow {
+    font-size: 22px;
+    color: #f59e0b;
+    font-weight: 800;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  th {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+  }
+  td {
+    color: #e2e8f0;
+  }
+  code {
+    background: rgba(30, 41, 59, 0.9);
+    color: #7dd3fc;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 13.5px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 1: 封面頁 ==================== -->
+<section class="slide">
+  <div class="cover-center">
+    <div class="cover-badge">生成式 AI 課程專案成果報告</div>
+    <div class="cover-title">LoL AI Analyst</div>
+    <div class="cover-sub">結合官方 Riot API、Python 統計核心與 GroqCloud LLM 的<br>英雄聯盟戰績分析與持久化 AI 戰術反思平台</div>
+
+    <div class="cover-meta-grid">
+      <div class="card card-gold">
+        <h3>👤 專案作者資訊</h3>
+        <p style="font-size:18px; line-height:2.0;">
+          <strong>姓名：</strong>賴惟信<br>
+          <strong>學號：</strong>B1428026<br>
+          <strong>系級：</strong>AI 二
+        </p>
+      </div>
+
+      <div class="card card-blue link-box">
+        <h3>🔗 專案展示與程式碼連結（請點擊）</h3>
+        <p style="margin-bottom: 12px;">
+          <strong>🎬 3 分鐘內 YouTube Demo 影片：</strong><br>
+          <a href="https://youtu.be/JxRKxSZm1xk">https://youtu.be/JxRKxSZm1xk</a>
+        </p>
+        <p>
+          <strong>💻 GitHub 專案原始碼連結（公開權限）：</strong><br>
+          <a href="https://github.com/himemiyataiyou/LoL-analyst">https://github.com/himemiyataiyou/LoL-analyst</a><br>
+          <span style="font-size:12.5px; color:#94a3b8;">（本專案以本地端 Python + Streamlit 實作，完整原始碼與 83 項自動化測試皆收錄於 GitHub）</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>LoL AI Analyst — 專案成果簡報</span>
+    <span>賴惟信 (B1428026) | AI 二 | 1 / 9</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 2: 專案目的與設計動機 ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="slide-title">一、專案目的與<span>設計動機</span></div>
+    <div class="slide-tag">創意與實用性</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-gold">
+      <h3>🎯 目標使用者與現有痛點</h3>
+      <ul>
+        <li><strong>目標使用者</strong>：希望檢視自身對戰表現、找出盲點並持續進步的英雄聯盟（League of Legends）玩家。</li>
+        <li><strong>痛點 1 — 數據冰冷難解讀</strong>：傳統戰績網站（如 OP.GG）僅列出大量數字，新手與中階玩家難以轉化為具體操作與觀念改進方向。</li>
+        <li><strong>痛點 2 — 缺乏跨場次長期記憶</strong>：單次檢視容易忽略反覆出現的習慣問題（例如長期視野偏低或逆風發育落後）。</li>
+        <li><strong>痛點 3 — 直接問 LLM 容易產生幻覺</strong>：若直接丟原始資料給大型語言模型，模型常自行編造 KDA、錯誤重算勝率或引入無根據的外部標準。</li>
+      </ul>
+    </div>
+
+    <div class="card card-blue">
+      <h3>💡 本專案想達成的核心目標</h3>
+      <ul>
+        <li><strong>客觀數據為本</strong>：透過 Riot Games 官方 API 抓取真實歷史對戰，由 <strong>Python 獨立負責所有資料清洗與統計計算</strong>，杜絕 LLM 算錯數字。</li>
+        <li><strong>有憑有據的繁體中文 AI 教練</strong>：將計算完成的結構化指標交給 GroqCloud LLM，明確區分「數據事實」、「數據解讀」與「改善建議」。</li>
+        <li><strong>持久化 AI 長期記憶</strong>：以 SQLite 記錄每位玩家專屬的長期摘要、統計特徵與改善目標，讓 AI 能跨場次對比表現變化。</li>
+        <li><strong>電競風格互動介面</strong>：以 Streamlit 打造深色科技感 6 大頁面，玩家輸入 Riot ID 即可一鍵同步與覆盤。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>LoL AI Analyst — 專案成果簡報</span>
+    <span>賴惟信 (B1428026) | AI 二 | 2 / 9</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 3: 使用的生成式 AI 模型與系統架構 ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="slide-title">二、使用的生成式模型與<span>系統架構</span></div>
+    <div class="slide-tag">模型介紹與架構</div>
+  </div>
+
+  <div class="flow-bar">
+    <div class="flow-node"><strong>1. Riot Games API</strong><span>Account-V1 (asia)<br>Match-V5 (sea/asia)</span></div>
+    <div class="flow-arrow">➔</div>
+    <div class="flow-node"><strong>2. Python 統計核心</strong><span>資料清洗 / 0與Null區分<br>KDA雙定義 / 佇列篩選</span></div>
+    <div class="flow-arrow">➔</div>
+    <div class="flow-node"><strong>3. SQLite 資料庫</strong><span>9 張關聯表 / 去重儲存<br>user_id 嚴格隔離</span></div>
+    <div class="flow-arrow">➔</div>
+    <div class="flow-node"><strong>4. GroqCloud LLM</strong><span>openai/gpt-oss-120b<br>JSON Mode 覆盤與記憶</span></div>
+    <div class="flow-arrow">➔</div>
+    <div class="flow-node"><strong>5. Streamlit UI</strong><span>6 大電競風格頁面<br>Plotly 趨勢圖表</span></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-blue">
+      <h3>🤖 核心推論模型：GroqCloud (<code>openai/gpt-oss-120b</code>)</h3>
+      <ul>
+        <li><strong>選用理由</strong>：GroqCloud 提供極低延遲的推論速度（實測單場覆盤僅約 <strong>2.3 秒</strong>、多場趨勢約 <strong>3.4 秒</strong>），且支援 OpenAI 相容 REST API 與結構化 JSON 輸出。</li>
+        <li><strong>參數設定</strong>：採用低採樣溫度 <code>temperature=0.2</code> 提升穩定度、<code>max_tokens=2048</code>（避免推理鏈耗盡輸出預算），並強制開啟 <code>response_format: json_object</code>。</li>
+        <li><strong>容錯與保護</strong>：封裝統一 <code>GroqClient</code>，具備 Timeout、429 Retry-After 退避、5xx 指數退避與日誌金鑰脫敏機制。</li>
+      </ul>
+    </div>
+
+    <div class="card card-gold">
+      <h3>🧱 模組化工程架構（八階段迭代開發）</h3>
+      <table>
+        <tr><th>模組目錄</th><th>核心職責</th></tr>
+        <tr><td><code>api/</code></td><td>Riot Account-V1 & Match-V5 獨立路由、429 重試與記憶體快取</td></tr>
+        <tr><td><code>analysis/</code></td><td>資料正規化、缺失值防呆、單場/多場統計與佇列篩選</td></tr>
+        <tr><td><code>llm/</code></td><td>GroqClient、防幻覺 Prompt、輸出 Schema 鎖定與輕量審計</td></tr>
+        <tr><td><code>database/</code></td><td>SQLite 連線管理、交易回滾與多用戶資料隔離 Repository</td></tr>
+        <tr><td><code>memory/</code></td><td>玩家長期記憶 Profile、統計特徵、改善目標與更新稽核</td></tr>
+        <tr><td><code>ui/</code></td><td>深色電競 CSS、Plotly 圖表、六大頁面與本機帳號記憶</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>LoL AI Analyst — 專案成果簡報</span>
+    <span>賴惟信 (B1428026) | AI 二 | 3 / 9</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 4: 專案重點 1 - 數據清洗與統計核心 ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="slide-title">三、專案重點 (1)：<span>數據清洗、缺失防呆與視覺化</span></div>
+    <div class="slide-tag">Python 統計核心</div>
+  </div>
+
+  <div class="grid-2-wide">
+    <div class="card card-blue">
+      <h3>📊 嚴格的數據正確性設計</h3>
+      <ul>
+        <li><strong>區分真實 0 與缺失 None</strong>：API 欄位缺失保留為 <code>None</code>（JSON 為 <code>null</code>，介面顯示「無資料」），絕不錯誤補 0；計算平均時自動排除 <code>None</code> 並記錄 <code>valid_sample_counts</code>。</li>
+        <li><strong>CS 組成防呆</strong>：<code>totalMinionsKilled</code> 與 <code>neutralMinionsKilled</code> 任一缺失即保留總 CS 為 <code>None</code> 並記錄 <code>data_quality_issues</code>。</li>
+        <li><strong>明確區分兩種 KDA 定義</strong>：同時提供 <code>overall_kda</code>（累積總比率）與 <code>match_average_kda</code>（每場算術平均），避免解讀混淆。</li>
+        <li><strong>多模式動態篩選</strong>：支援單雙排積分 (Queue 420)、彈性積分 (440)、快速對戰 (480)、ARAM (450) 與海克斯大亂鬥 (2400) 等模式，不混雜不同模式統計。</li>
+      </ul>
+    </div>
+
+    <div class="screenshot-card">
+      <img src="screenshots/slot1.jpg" alt="Dashboard 總覽儀表板截圖">
+      <div class="screenshot-caption">圖 1：Streamlit 總覽儀表板 — KPI 卡片、勝敗圓餅圖、常用英雄排行、位置表現與近期對戰摘要</div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>LoL AI Analyst — 專案成果簡報</span>
+    <span>賴惟信 (B1428026) | AI 二 | 4 / 9</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 5: 專案重點 2 - Prompt 調整與防幻覺過程 ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="slide-title">三、專案重點 (2)：<span>Prompt 引導、調整與防幻覺過程</span></div>
+    <div class="slide-tag">文字生成與引導過程</div>
+  </div>
+
+  <div class="grid-2-wide">
+    <div class="card card-gold">
+      <h3>🛠️ 真實調整與引導迭代紀錄</h3>
+      <ul>
+        <li><strong>調整 1 — 解決推理模型空內容</strong>：初期測試 <code>openai/gpt-oss-120b</code> 設定 <code>max_tokens=50</code> 時，模型將額度耗盡在內部 reasoning 導致回覆空白 ➔ 調升至 <code>2048</code> 並啟用 JSON Mode 成功穩定輸出。</li>
+        <li><strong>調整 2 — 禁止未提供外部基準（關鍵修正）</strong>：真實測試曾出現模型自行宣稱「CS/min 6.94 低於中路常見 8～9 水準」➔ 於 System Prompt 新增<strong>禁止外部常態斷言規則</strong>，實測後模型改為客觀敘述數值本身，並主動在 <code>data_limitations</code> 註明「缺乏外部基準」。</li>
+        <li><strong>調整 3 — 結構化事實鎖定與輕量審計</strong>：<code>schemas.py</code> 強制鎖定 Python 算出的場數／勝率／KDA，並新增 <code>audit_grounding_texts()</code> 掃描自然語言是否出現違規外部基準。</li>
+      </ul>
+    </div>
+
+    <div class="screenshot-card">
+      <img src="screenshots/slot2.jpg" alt="AI 長期表現摘要與改善目標生成畫面">
+      <div class="screenshot-caption">圖 2：Streamlit 操作介面 — Groq LLM 生成之繁體中文長期表現摘要、優缺點與改善目標（右側為 Python 鎖定指標）</div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>LoL AI Analyst — 專案成果簡報</span>
+    <span>賴惟信 (B1428026) | AI 二 | 5 / 9</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 6: 專案重點 3 - 持久化 AI 長期記憶 ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="slide-title">三、專案重點 (3)：<span>持久化 AI 長期記憶與資料隔離</span></div>
+    <div class="slide-tag">創新亮點功能</div>
+  </div>
+
+  <div class="grid-2-wide">
+    <div class="card card-green">
+      <h3>💾 跨場次長期記憶與多用戶隔離</h3>
+      <ul>
+        <li><strong>4 張記憶資料表</strong>：<code>player_memory_profiles</code>、<code>performance_memories</code>、<code>improvement_goals</code> 與 <code>memory_update_history</code>（稽核每次更新前後摘要）。</li>
+        <li><strong>Python 控制可信度分級</strong>：依有效場次嚴格標記 <code>insufficient_data (&lt;3場)</code>、<code>tentative (3~7場)</code>、<code>confirmed (&gt;=8場)</code>，不讓 AI 單憑一場比賽亂下定論。</li>
+        <li><strong>改善目標防呆</strong>：系統禁止 AI 單憑少於 3 場證據就自動將目標標記為 <code>achieved</code>，但允許玩家於介面手動調整狀態。</li>
+        <li><strong>嚴格隔離與安全刪除</strong>：所有資料表與 Repository 強制檢查 <code>user_id</code>；一鍵刪除 AI 記憶時<strong>完整保留玩家的歷史比賽與分析紀錄</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="screenshot-card">
+      <img src="screenshots/slot3.jpg" alt="歷史表現趨勢 Plotly 圖表截圖">
+      <div class="screenshot-caption">圖 3：歷史表現趨勢（Player History）— 累積勝率、各場次 KDA 與 CS/min 深色 Plotly 互動趨勢折線圖</div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>LoL AI Analyst — 專案成果簡報</span>
+    <span>賴惟信 (B1428026) | AI 二 | 6 / 9</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 7: 專案最終成果與自動化驗證 ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="slide-title">四、專案最終成果與<span>品質驗證</span></div>
+    <div class="slide-tag">專案完整度 35%</div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi gold"><div class="num">83 / 83</div><div class="lbl">自動化測試全數通過</div></div>
+    <div class="kpi"><div class="num">85%~92%</div><div class="lbl">核心模組程式碼覆蓋率</div></div>
+    <div class="kpi gold"><div class="num">7 個頁面</div><div class="lbl">深色科技感互動介面</div></div>
+    <div class="kpi"><div class="num">HTTP 200</div><div class="lbl">Streamlit 健康檢查通過</div></div>
+  </div>
+
+  <div class="grid-2-wide">
+    <div class="card card-blue">
+      <h3>✅ 完成功能與驗證摘要</h3>
+      <ul>
+        <li><strong>全流程實作完成</strong>：首頁一鍵連接 Riot ID（含本機記憶已連接帳號）➔ 自動同步對戰至 SQLite ➔ 儀表板與趨勢視覺化 ➔ 單場/多場 AI 覆盤 ➔ 持久化長期記憶管理。</li>
+        <li><strong>分階段嚴謹測試</strong>：Phase 1 (4) + Phase 2 (9) + Phase 3 (16) + Phase 4 (24) + Phase 5 (10) + Phase 6 (7) + Phase 7 (8) + Phase 8 E2E 安全整合 (5) = <strong>83 項測試 0 失敗</strong>。</li>
+        <li><strong>真實 API 驗證</strong>：已透過獨立腳本完成真實 Riot Account-V1、Match-V5 與 GroqCloud <code>openai/gpt-oss-120b</code> 連線握手與單場/多場實測。</li>
+      </ul>
+    </div>
+
+    <div class="screenshot-card kpi-slide">
+      <img src="screenshots/slot4.jpg" alt="終端機自動化測試通過截圖">
+      <div class="screenshot-caption">圖 4：終端機自動化單元／整合與安全隔離測試實跑結果（包含跨用戶阻擋與 API Key 遮蔽驗證，全數 OK）</div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>LoL AI Analyst — 專案成果簡報</span>
+    <span>賴惟信 (B1428026) | AI 二 | 7 / 9</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 8: 生成式 AI 協作與理解說明 (註二防抄襲) ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="slide-title">五、生成式 AI 協作說明與<span>個人理解</span></div>
+    <div class="slide-tag">學術誠信・註二必備</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-gold">
+      <h3>🤝 AI 協助範圍與我的主導理解</h3>
+      <ul>
+        <li><strong>使用工具</strong>：使用 AI 程式開發代理（Antigravity）協助依八個 Phase 逐步產出模組程式碼、單元測試與 CSS 樣式調整。</li>
+        <li><strong>我的架構主導與審核</strong>：
+          <br>1. 明確訂定規格書與「Python 計算、LLM 解讀」的分工邊界，不讓 AI 亂算統計。
+          <br>2. 審查 Phase 3 報告時，主動發現 <code>None</code> 被誤轉為 <code>0</code> 與覆蓋率未實測的問題，要求修正並以 <code>coverage</code> 工具實測。
+          <br>3. 審查 Phase 4 真實輸出時，抓出模型編造「中路常見 8~9 CS/min」的外部基準，要求改寫 Prompt 並新增防禦測試。
+          <br>4. 實機操作 UI 發現淺底白字、<code>champ_level</code> 報錯、<code>yaxis</code> 重複傳參與重開需重輸帳號等問題，逐一截圖引導修正。
+        </li>
+      </ul>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div class="screenshot-card compact">
+        <img src="screenshots/slot5.png" alt="AI 協作 Prompt 截圖">
+        <div class="screenshot-caption">圖 5：AI 協作 Prompt — 人工審查後明確要求禁止未提供外部基準之規則</div>
+      </div>
+      <div class="screenshot-card compact">
+        <img src="screenshots/slot6.jpg" alt="AI 協作生成與修正結果截圖">
+        <div class="screenshot-caption">圖 6：AI 修正回報 — 實作 Prompt 防幻覺規則、Schema 鎖定與回歸測試驗證</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>LoL AI Analyst — 專案成果簡報</span>
+    <span>賴惟信 (B1428026) | AI 二 | 8 / 9</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 9: 專案反思、問題排除與未來展望 ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="slide-title">六、開發問題排除、<span>設計取捨與未來改進</span></div>
+    <div class="slide-tag">專案反思說明 30%</div>
+  </div>
+
+  <div class="grid-3" style="flex:1;">
+    <div class="card card-blue">
+      <h3>🐛 開發遭遇問題與解法</h3>
+      <ul>
+        <li><strong>Riot 路由混淆</strong>：台服 TW2 的 Account-V1 走 <code>asia</code>、Match-V5 卻走 <code>sea</code> ➔ 建立獨立路由映射表解決。</li>
+        <li><strong>文字與視覺對比</strong>：未啟用 Streamlit 原生 <code>base="dark"</code> 導致淺底白字 ➔ 補齊 <code>config.toml</code> 深色主題並強化 CSS。</li>
+        <li><strong>頁面重載吃掉提示</strong>：<code>st.success</code> 後立刻 <code>st.rerun()</code> 導致無回饋 ➔ 改用 <code>session_state</code> Flash 訊息。</li>
+        <li><strong>實機型別除錯</strong>：修正 <code>champ_level</code> 欄位名、Plotly <code>yaxis</code> 衝突與非單雙排模式統計為 0 的預設過濾問題。</li>
+      </ul>
+    </div>
+
+    <div class="card card-gold">
+      <h3>⚖️ 設計取捨與目前限制</h3>
+      <ul>
+        <li><strong>SQLite vs. PostgreSQL</strong>：開發階段選用輕量 SQLite 加速驗證，但單寫入鎖不適合高併發公開多用戶。</li>
+        <li><strong>本機 UUID 識別限制</strong>：已實作後端 <code>user_id</code> 資料隔離與本機帳號記憶，但尚未導入正式密碼／OAuth2 登入，公開上線前需補齊防偽造認證。</li>
+        <li><strong>外部 API 限制</strong>：Riot 開發用 API Key 每 24 小時過期；且部分特殊輪替模式（如海克斯大亂鬥）受限於官方 Match-V5 API 收錄範圍。</li>
+        <li><strong>自然語言幻覺邊界</strong>：Schema 可鎖定結構化數值，但純文字敘述仍需仰賴 Prompt 約束與審計。</li>
+      </ul>
+    </div>
+
+    <div class="card card-green">
+      <h3>🚀 未來改進方向</h3>
+      <ul>
+        <li><strong>正式多用戶上線</strong>：串接 OAuth2（Google / Discord / Riot Sign-On）與遷移至雲端 PostgreSQL（如 Supabase / Neon）。</li>
+        <li><strong>申請 Riot Production Key</strong>：解除 24 小時開發金鑰與速率限制，並加上單一用戶 AI 分析配額保護。</li>
+        <li><strong>Match Timeline 深度分析</strong>：整合時間軸 API，分析 10/15 分鐘對位經濟差、眼位熱區與團戰走位細節。</li>
+        <li><strong>個人化長期目標追蹤</strong>：自動比對最近 N 場與歷史基線，視覺化呈現玩家的成長曲線。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>LoL AI Analyst — 專案成果簡報</span>
+    <span>賴惟信 (B1428026) | AI 二 | 9 / 9</span>
+  </div>
+</section>
+
+</body>
+</html>
